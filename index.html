@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sejal Khangura portfolio</title>
+<meta name="claude:search" content="Personal portfolio website of a retail store manager moving into merchandising, planning and buying. Shows an open-to-buy plan project, a forecasting and seasonality project with interactive charts, an AI Fluency certificate and work experience. Styled like a retail hang tag and line sheet. Also called a career portfolio or resume site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* layout idea: a retail line sheet. Big condensed name, one hang tag, SKU-style project codes, ledger tables. */
+:root{--paper:#F4F4F0;--card:#FBFBF8;--ink:#12161C;--muted:#566070;--line:#D8D9D1;--accent:#C8281E;--bar:#2B3340;--bar-soft:#AEB3BC;--disp:'Bricolage Grotesque','Arial Narrow',sans-serif;--body:'Public Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#101317;--card:#171B20;--ink:#ECEDE8;--muted:#9AA1AB;--line:#2A2F36;--accent:#FF7A6B;--bar:#D6D9DE;--bar-soft:#4A515B;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#101317;--card:#171B20;--ink:#ECEDE8;--muted:#9AA1AB;--line:#2A2F36;--accent:#FF7A6B;--bar:#D6D9DE;--bar-soft:#4A515B;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--disp);font-stretch:75%;letter-spacing:-.01em;line-height:1;margin:0;text-wrap:balance}
+a{color:inherit}a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.code{font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;height:56px}
+.top .mark{font:500 13px var(--mono);letter-spacing:.06em;text-decoration:none}
+.top nav{display:flex;gap:20px;flex-wrap:wrap}
+.top nav a{font:500 13px var(--mono);letter-spacing:.04em;text-decoration:none;color:var(--muted);padding:6px 0}
+.top nav a:hover{color:var(--accent)}
+@media (max-width:560px){.top nav>a:nth-child(n+4){display:none}.top nav{gap:14px}}
+.menu{position:relative}
+.menu-btn{font:500 13px var(--mono);letter-spacing:.04em;color:var(--muted);background:transparent;border:0;padding:6px 0;cursor:pointer}
+.menu-btn:hover,.menu-btn[aria-expanded="true"]{color:var(--accent)}
+.menu-list{position:absolute;top:calc(100% + 10px);left:-12px;width:300px;max-width:calc(100vw - 32px);background:var(--card);border:1.5px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:6px;z-index:10;display:grid}
+.menu-list[hidden]{display:none}
+.top .menu-list a{display:flex;flex-direction:column;gap:2px;padding:10px 12px;text-decoration:none;color:var(--ink);border-radius:4px;font:inherit;letter-spacing:0}
+.top .menu-list a b{font:600 15px var(--body);letter-spacing:0}
+.top .menu-list a span{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.top .menu-list a:hover,.top .menu-list a:focus-visible{background:var(--paper);color:var(--ink)}
+@media (max-width:560px){.menu{position:static}.menu-list{left:16px;right:16px;width:auto;max-width:none;top:calc(100% + 6px)}}
+section[id]{scroll-margin-top:60px}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#top">S. KHANGURA</a>
+    <nav aria-label="Sections">
+      <a href="#about">About</a>
+      <div class="menu">
+        <button type="button" class="menu-btn" id="work-btn" aria-expanded="false" aria-controls="work-menu">Work <span aria-hidden="true">▾</span></button>
+        <div class="menu-list" id="work-menu" hidden>
+          <a href="#open-to-buy"><b>Open-to-buy plan</b><span>Planning</span></a>
+          <a href="#forecasting"><b>Forecasting and seasonality</b><span>Forecasting</span></a>
+          <a href="#assortment"><b>Assortment planning</b><span>Merchandising</span></a>
+          <a href="#six-month-plan"><b>Six-month merchandise plan</b><span>Retail math</span></a>
+          <a href="#flint-hills"><b>Flint Hills case</b><span>Assortment and channel</span></a>
+          <a href="#ai-hub"><b>AI Hub rollout</b><span>Project management</span></a>
+        </div>
+      </div>
+      <a href="#files">Files</a>
+      <a href="#credential">Credential</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact" class="nav-cta">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero{padding:64px 0 72px;border-bottom:1px solid var(--line)}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px;align-items:center}
+.hero h1{font-size:clamp(3.4rem,11vw,8.6rem);font-weight:800;margin:18px 0 26px}
+.hero h1 span{display:block;color:var(--accent)}
+.hero .lead{font-size:clamp(1.05rem,2.2vw,1.3rem);max-width:34em;margin:0;color:var(--ink)}
+.tag{position:relative;background:var(--card);border:1.5px solid var(--ink);border-radius:14px;padding:58px 24px 22px;transform:rotate(2deg);box-shadow:6px 6px 0 var(--ink);max-width:380px;justify-self:center}
+.tag::before{content:"";position:absolute;top:18px;left:50%;width:22px;height:22px;margin-left:-11px;border:1.5px solid var(--ink);border-radius:50%;background:var(--paper)}
+.tag::after{content:"";position:absolute;top:50px;left:16px;right:16px;border-top:1.5px dashed var(--line)}
+.tag dl{margin:0;display:grid;gap:14px}
+.tag dt{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tag dd{margin:3px 0 0;font-weight:600;font-size:15.5px;line-height:1.35}
+.hero .note{margin:22px 0 0;max-width:34em;font-size:14.5px;color:var(--muted)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 0}
+.btn{display:inline-block;font:500 13px var(--mono);letter-spacing:.04em;text-decoration:none;padding:11px 16px;border:1.5px solid var(--ink);color:var(--ink);background:var(--card)}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn.solid:hover{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.top nav a.nav-cta{display:inline-block !important;color:var(--ink);border-bottom:1.5px solid var(--accent)}
+@media (max-width:820px){.hero{padding:40px 0 52px}.hero .grid{grid-template-columns:1fr;gap:44px}.tag{transform:rotate(1deg);justify-self:start;box-shadow:4px 4px 0 var(--ink)}}
+</style>
+<main id="top">
+<section class="hero">
+  <div class="wrap grid">
+    <div>
+      <div class="code">Seattle, WA &nbsp;→&nbsp; New York</div>
+      <h1>Sejal <span>Khangura</span></h1>
+      <p class="lead">I run a store: what we order from the warehouse, where it sits on the floor, what the P&amp;L says and who is on the team. Now I am building the planning side. The projects below show how I think about buying the right amount.</p>
+      <div class="btns"><a class="btn solid" href="#contact">Contact me</a><a class="btn" href="Sejal_Khangura_Resume.pdf" target="_blank" rel="noopener">View resume (PDF)</a></div>
+      <p class="note">How this was made: I built the spreadsheet analysis myself, and used Claude, an AI assistant, to help build this page.</p>
+    </div>
+    <aside class="tag" aria-label="At a glance">
+      <dl>
+        <div><dt>Role now</dt><dd>Management Candidate, UNIQLO, Seattle</dd></div>
+        <div><dt>Degree</dt><dd>B.S. Retailing &amp; Consumer Science, University of Arizona</dd></div>
+        <div><dt>Credential</dt><dd>AI Fluency: Framework &amp; Foundations, Anthropic</dd></div>
+        <div><dt>Looking for</dt><dd>Merchandising, planning or buying, in New York</dd></div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<style>
+.about{padding:76px 0}
+.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:34px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(2.2rem,5vw,3.4rem);font-weight:750}
+.about .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1.5px solid var(--ink)}
+.about .col{padding:22px 24px 8px 0}
+.about .col+.col{padding-left:24px;border-left:1px solid var(--line)}
+.about h3{font-size:1.5rem;font-weight:700;margin-bottom:10px}
+.about p{margin:0 0 14px;color:var(--muted)}
+.about .intro{max-width:44em;margin:0 0 36px;font-size:1.12rem}
+@media (max-width:760px){.about{padding:56px 0}.about .cols{grid-template-columns:1fr}.about .col,.about .col+.col{padding:20px 0 6px;border-left:0}.about .col+.col{border-top:1px solid var(--line)}}
+</style>
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="sec-head"><h2>About</h2><span class="code">Store manager, three jobs in one</span></div>
+    <p class="intro">I studied retailing at the University of Arizona and now manage a UNIQLO store in Seattle. Running a store means doing every part of retail at once, and it showed me how each decision connects to the next. I want to take the decisions I enjoy most, what to buy and how much, and make them my full-time work.</p>
+    <div class="cols">
+      <div class="col"><h3>Product</h3><p>I decide what stock to request from the warehouse and how much, using what is selling and what is coming. I watch sell-through, replenish the right sizes and styles, and adjust the floor layout so the right product is in the right place.</p></div>
+      <div class="col"><h3>Business</h3><p>I am accountable for the store's profit and loss. I manage sales results, labor scheduling and expenses to hit our targets, so every ordering decision has to make sense in dollars.</p></div>
+      <div class="col"><h3>People</h3><p>I train and develop my team and work to keep them motivated and performing. A plan only works if the people on the floor can carry it out.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.proj{padding:76px 0;border-top:1px solid var(--line)}
+.proj .meta{display:flex;gap:10px;flex-wrap:wrap;margin:-14px 0 30px}
+.chip{font:500 12px var(--mono);letter-spacing:.04em;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px;color:var(--muted)}
+.proj .summary{max-width:46em;font-size:1.12rem;margin:0 0 34px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1.5px solid var(--ink);background:var(--card);margin-bottom:38px}
+.tile{padding:20px 20px 18px}
+.tile+.tile{border-left:1px solid var(--line)}
+.tile b{display:block;font:700 clamp(2rem,4.4vw,3rem)/1 var(--disp);font-stretch:75%;font-variant-numeric:tabular-nums}
+.tile span{display:block;margin-top:8px;font-size:13.5px;line-height:1.35;color:var(--muted)}
+.proj h3{font-size:1.7rem;font-weight:700;margin:0 0 6px}
+.proj .sub{color:var(--muted);margin:0 0 18px;max-width:44em}
+.tbl{overflow-x:auto;border:1px solid var(--line);background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:15px}
+th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--paper)}
+td.n{font-family:var(--mono);font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+.act{display:inline-block;font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:4px;background:var(--accent);color:var(--paper)}
+.act.trim{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.note{margin:16px 0 0;font-size:14px;color:var(--muted);max-width:52em}
+.built{margin-top:34px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.built .code{margin-right:6px}
+@media (max-width:760px){.proj{padding:56px 0}.tiles{grid-template-columns:1fr 1fr}.tile:nth-child(3){border-left:0}.tile:nth-child(n+3){border-top:1px solid var(--line)}}
+</style>
+<section class="proj" id="open-to-buy">
+  <div class="wrap">
+    <div class="sec-head"><h2>Open-to-buy plan</h2><span class="code">Planning · Outerwear and Knitwear · Dec to Feb</span></div>
+    <div class="meta"><span class="chip">10 SKUs</span><span class="chip">4-week supplier lead time</span><span class="chip">6-week stock target</span><span class="chip">Practice data</span></div>
+    <p class="summary">How many units should a buyer order for each SKU, and when? I built a three-month plan from sales history, current stock, orders already on the way and a seasonal lift for each month. It flagged four SKUs that would run out before a new order could arrive, and one where the planned buy was too big.</p>
+    <div class="tiles" role="group" aria-label="Plan results">
+      <div class="tile"><b>$226K</b><span>Gross margin, 63.6% of sales</span></div>
+      <div class="tile"><b>2.16</b><span>Inventory turn over the three months</span></div>
+      <div class="tile"><b>3.77</b><span>GMROI: margin earned per dollar of average inventory</span></div>
+      <div class="tile"><b>4</b><span>SKUs flagged for a rush order or a trimmed buy</span></div>
+    </div>
+    <h3>Recommendations</h3>
+    <p class="sub">Each SKU gets a status from its order-by date and how many weeks of stock it holds against the 4-week lead time.</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>SKU</th><th>Product</th><th>Action</th><th>Units</th><th>Order cost</th><th>Weeks of stock now</th></tr></thead>
+        <tbody>
+          <tr><td class="n">KN-205</td><td>Knitwear</td><td><span class="act">Rush</span></td><td class="n">527</td><td class="n">$10.5K</td><td class="n">1.1</td></tr>
+          <tr><td class="n">OW-102</td><td>Lightweight Down Vest</td><td><span class="act">Rush</span></td><td class="n">474</td><td class="n">$11.4K</td><td class="n">1.6</td></tr>
+          <tr><td class="n">OW-103</td><td>Fleece Zip Jacket</td><td><span class="act">Rush</span></td><td class="n">427</td><td class="n">$7.7K</td><td class="n">2.7</td></tr>
+          <tr><td class="n">OW-105</td><td>Wool Blend Coat</td><td><span class="act trim">Trim</span></td><td class="n">289 → ~200</td><td class="n">$15.9K → ~$11K</td><td class="n">3.9</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">The first three would sell out before a new order arrived, so I recommended rushing them. The wool coat was nearly covered and only 43% sold through, so I cut its buy rather than add more of a slow seller.</p>
+    <div class="built"><span class="code">Built in Google Sheets</span><span class="chip">XLOOKUP</span><span class="chip">INDEX / MATCH</span><span class="chip">SUMIFS</span><span class="chip">Conditional formatting</span></div>
+  </div>
+</section>
+
+<style>
+.lab{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0;border:1.5px solid var(--ink);background:var(--card);margin-bottom:44px}
+.lab .plot{padding:22px 22px 12px;min-width:0}
+.lab .side{padding:22px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:18px}
+.seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:8px;overflow:hidden}
+.seg button{font:500 13px var(--mono);letter-spacing:.03em;padding:9px 14px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.seg button+button{border-left:1.5px solid var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.read{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;margin:0}
+.read dt{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.read dd{margin:3px 0 0;font:700 2rem/1 var(--disp);font-stretch:75%;font-variant-numeric:tabular-nums}
+.lab p{margin:0;font-size:14.5px;color:var(--muted)}
+svg.chart{display:block;width:100%;height:auto;overflow:visible}
+svg.chart text{font:500 11px var(--mono);fill:var(--muted)}
+svg.chart .v{fill:var(--ink);stroke:var(--card);stroke-width:4px;paint-order:stroke;stroke-linejoin:round}
+svg.chart .grid{stroke:var(--line);stroke-width:1}
+svg.chart .bar{fill:var(--bar)}svg.chart .bar.hist{fill:var(--bar-soft)}
+svg.chart .fc{stroke:var(--accent);stroke-width:3}
+svg.chart .gap{stroke:var(--accent);stroke-width:1.5;stroke-dasharray:4 3}
+svg.chart .hi{fill:var(--accent)}
+svg.chart .ref{stroke:var(--ink);stroke-width:1.2;stroke-dasharray:5 4}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin:8px 0 0;font:500 12px var(--mono);color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;vertical-align:-1px;margin-right:6px}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border:1px solid var(--line);background:var(--card);margin-top:18px}
+.cmp div{padding:16px 18px}
+.cmp div+div{border-left:1px solid var(--line)}
+.cmp b{display:block;font:700 2.4rem/1 var(--disp);font-stretch:75%;font-variant-numeric:tabular-nums}
+.cmp span{font-size:13.5px;color:var(--muted)}
+.cmp .miss b{color:var(--accent)}
+.take{border-left:4px solid var(--accent);padding:4px 0 4px 20px;margin:40px 0 0;max-width:48em}
+.take h3{font-size:1.5rem;margin-bottom:8px}
+.take p{margin:0;font-size:1.05rem}
+@media (max-width:860px){.lab{grid-template-columns:1fr}.lab .side{border-left:0;border-top:1px solid var(--line)}}
+</style>
+<section class="proj" id="forecasting">
+  <div class="wrap">
+    <div class="sec-head"><h2>Forecasting and seasonality</h2><span class="code">Forecasting · KN-204 and Outerwear</span></div>
+    <div class="meta"><span class="chip">Moving averages</span><span class="chip">MAE and MAPE</span><span class="chip">Seasonality index</span><span class="chip">Practice data</span></div>
+    <p class="summary">Averages are the first tool a planner reaches for, so I tested how wrong they are. A 2-week average beat a 3-week one on a Knitwear sweater, but both missed a sudden jump. A seasonality index handled the seasonal turn that averages could not.</p>
+
+    <h3>Test the average</h3>
+    <p class="sub">Weekly units for KN-204. Pick a window to see what each average predicted for weeks 4 and 5 and how far off it was.</p>
+    <div class="lab">
+      <div class="plot">
+        <svg id="kn" class="chart" viewBox="0 0 560 290" role="img" aria-label="Bar chart of KN-204 weekly units: 38, 36, 46, 41 and 62, with forecast markers for weeks 4 and 5"></svg>
+        <div class="legend"><span><i style="background:var(--bar-soft)"></i>History</span><span><i style="background:var(--bar)"></i>Actual units</span><span><i style="background:var(--accent)"></i>Forecast</span></div>
+      </div>
+      <div class="side">
+        <div class="seg" role="group" aria-label="Moving average window">
+          <button type="button" data-w="3" aria-pressed="false">3-week average</button>
+          <button type="button" data-w="2" aria-pressed="true">2-week average</button>
+        </div>
+        <dl class="read">
+          <div><dt>Week 4 forecast</dt><dd id="f4">41</dd></div>
+          <div><dt>Week 5 forecast</dt><dd id="f5">43.5</dd></div>
+          <div><dt>MAE, units</dt><dd id="mae">9.25</dd></div>
+          <div><dt>MAPE</dt><dd id="mape">14.9%</dd></div>
+        </dl>
+        <p id="verdict">The 2-week average reacts faster to recent sales, so it missed by less. It still could not see week 5 coming, because an average only looks backward.</p>
+      </div>
+    </div>
+
+    <h3>Add the season</h3>
+    <p class="sub">An index compares each month with an average month. I built one from a practice year of Outerwear sales: 6,000 units, so 500 in an average month. Forecast = 500 × the month's index.</p>
+    <div class="lab" style="grid-template-columns:1fr">
+      <div class="plot">
+        <svg id="idx" class="chart" viewBox="0 0 700 280" role="img" aria-label="Bar chart of the monthly Outerwear seasonality index from January to December, peaking at 1.8 in November, with February highlighted at 1.1"></svg>
+        <div class="legend"><span><i style="background:var(--bar)"></i>Seasonality index</span><span><i style="background:var(--accent)"></i>February</span><span>Dashed line: average month (1.0)</span></div>
+      </div>
+    </div>
+    <div class="cmp">
+      <div class="miss"><b>775</b><span>February units a 2-month moving average predicts, because it is still averaging the Dec and Jan peak</span></div>
+      <div><b>550</b><span>February units the index predicts: 500 × 1.10</span></div>
+    </div>
+    <div class="take">
+      <h3>What I would do with this</h3>
+      <p>Use an index for seasonal categories and pair it with weeks of stock, because a rising trend and a stockout are different signals. Limits: an index needs at least a year of history, works best by category, and my test and index came from the same practice year, so the match shows the method, not a guarantee.</p>
+    </div>
+    <div class="built"><span class="code">Built in Google Sheets</span><span class="chip">SUMIFS by week</span><span class="chip">AVERAGE</span><span class="chip">ABS</span><span class="chip">Trend flags for 10 SKUs</span></div>
+  </div>
+</section>
+
+<style>
+.assort .tiles .tile b{font-size:clamp(1.9rem,4vw,2.7rem)}
+.act.hold{background:var(--card);color:var(--muted);border:1.5px solid var(--line)}
+.assort td.note-c{color:var(--muted);font-size:14px}
+</style>
+<section class="proj assort" id="assortment">
+  <div class="wrap">
+    <div class="sec-head"><h2>Assortment planning</h2><span class="code">Merchandising · Outerwear and Knitwear · Depth by class</span></div>
+    <div class="meta"><span class="chip">10 SKUs</span><span class="chip">5 weeks of sales</span><span class="chip">Targets: A 6, B 5, C 4 weeks</span><span class="chip">Practice data</span></div>
+    <p class="summary">Which items should get more stock, less stock or a markdown? I ranked ten SKUs by revenue, checked their margins, then tested sell-through and weeks of supply against a target for each class. The surprise: two of my best-selling items were overstocked, and only two SKUs were short.</p>
+    <div class="tiles" role="group" aria-label="Assortment results">
+      <div class="tile"><b>64%</b><span>Share of revenue from the five A items</span></div>
+      <div class="tile"><b>63.6%</b><span>Gross margin overall, and 62% to 66% on every SKU</span></div>
+      <div class="tile"><b>34%</b><span>Sell-through on KN-203, the slowest item, with 8.7 weeks of supply</span></div>
+      <div class="tile"><b>6 / 2 / 2</b><span>SKUs to trim, add or hold</span></div>
+    </div>
+    <h3>Decision for each SKU</h3>
+    <p class="sub">An item more than 10% above its target stock gets a smaller buy. An item more than 10% below it gets more stock.</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>SKU</th><th>Class</th><th>Weeks of supply</th><th>Target</th><th>Action</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td class="n">OW-104</td><td class="n">A</td><td class="n">9.9</td><td class="n">6</td><td><span class="act trim">Trim</span></td><td class="note-c">About 219 units over target are already covered</td></tr>
+          <tr><td class="n">KN-204</td><td class="n">A</td><td class="n">11.2</td><td class="n">6</td><td><span class="act trim">Trim</span></td><td class="note-c">About 257 units over target</td></tr>
+          <tr><td class="n">OW-101</td><td class="n">A</td><td class="n">7.5</td><td class="n">6</td><td><span class="act trim">Trim</span></td><td class="note-c">Above the 6-week target</td></tr>
+          <tr><td class="n">OW-105</td><td class="n">A</td><td class="n">5.5</td><td class="n">6</td><td><span class="act hold">Hold</span></td><td class="note-c">Stock is in a good position</td></tr>
+          <tr><td class="n">OW-102</td><td class="n">A</td><td class="n">2.9</td><td class="n">6</td><td><span class="act">Add</span></td><td class="note-c">Below the 4-week lead time; about 142 units to reach target</td></tr>
+          <tr><td class="n">KN-205</td><td class="n">B</td><td class="n">2.8</td><td class="n">5</td><td><span class="act">Add</span></td><td class="note-c">About 110 units</td></tr>
+          <tr><td class="n">KN-202</td><td class="n">B</td><td class="n">7.0</td><td class="n">5</td><td><span class="act trim">Trim</span></td><td class="note-c">Smaller buy; sell through at full price</td></tr>
+          <tr><td class="n">OW-103</td><td class="n">B</td><td class="n">5.1</td><td class="n">5</td><td><span class="act hold">Hold</span></td><td class="note-c">No open-to-buy needed; stock is healthy</td></tr>
+          <tr><td class="n">KN-201</td><td class="n">C</td><td class="n">7.0</td><td class="n">4</td><td><span class="act trim">Trim</span></td><td class="note-c">Smaller buy; one-week 20% promotion test</td></tr>
+          <tr><td class="n">KN-203</td><td class="n">C</td><td class="n">8.7</td><td class="n">4</td><td><span class="act trim">Trim</span></td><td class="note-c">Smaller buy; one-week 20% promotion test</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Margin is above 60% on both C items, so a 20% promotion should sell through the units without losing money, provided sales rise enough. At 20% off, KN-203 needs about 68 units a week, 1.44 times its current 47, to earn the same profit. Weeks of supply here use the recent three-week sales rate, so they can differ from the open-to-buy plan above, which adds a seasonal lift.</p>
+    <div class="built"><span class="code">Built in Google Sheets</span><span class="chip">ABC analysis</span><span class="chip">Sell-through</span><span class="chip">Weeks of supply</span><span class="chip">Markdown break-even</span></div>
+  </div>
+</section>
+
+<style>
+.plan .formula{margin:22px 0 0;padding:16px 18px;border:1px solid var(--line);border-left:4px solid var(--accent);background:var(--card);font:500 13.5px/1.9 var(--mono);overflow-x:auto;white-space:nowrap}
+.plan .formula span{color:var(--muted)}
+.plan td.w,.plan th.w{text-align:right}
+.plan tfoot td{font-weight:600;border-top:1.5px solid var(--ink);border-bottom:0;background:var(--paper)}
+.plan .block{margin-top:44px}
+.plan .why{margin:14px 0 0;padding-left:20px;max-width:48em}
+.plan .why li{margin:7px 0}
+</style>
+<section class="proj plan" id="six-month-plan">
+  <div class="wrap">
+    <div class="sec-head"><h2>Six-month merchandise plan</h2><span class="code">School project · Retail math · Fall season, Aug to Jan</span></div>
+    <div class="meta"><span class="chip">Sales plan</span><span class="chip">Stock-to-sales ratio</span><span class="chip">Markdowns</span><span class="chip">Purchases at retail</span><span class="chip">Practice department</span></div>
+    <p class="summary">A six-month plan answers one question: how much should a department buy each month so stock is on the shelf before sales arrive, without carrying too much? I built the fall plan for a practice department: sales by month, the stock needed to support them, planned markdowns, and the purchases that make the numbers balance.</p>
+    <div class="tiles" role="group" aria-label="Plan totals">
+      <div class="tile"><b>$1.04M</b><span>Planned season sales, with December the peak at 31%</span></div>
+      <div class="tile"><b>$1.30M</b><span>Planned purchases at retail, 80% of it landing Sep to Nov</span></div>
+      <div class="tile"><b>42.5%</b><span>Planned markdowns as a share of sales: $442K</span></div>
+      <div class="tile"><b>1.29</b><span>Season stock turnover on $804K of average stock</span></div>
+    </div>
+
+    <h3>The plan, month by month</h3>
+    <p class="sub">Dollar figures are at retail. Sales follow the monthly share of the season, stock follows the target stock-to-sales ratio, and purchases are what is left to buy.</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Month</th><th class="w">Sales share</th><th class="w">Sales</th><th class="w">Stock-to-sales</th><th class="w">Opening stock</th><th class="w">Markdowns</th><th class="w">Purchases</th></tr></thead>
+        <tbody>
+          <tr><td>August</td><td class="n w">9%</td><td class="n w">$93,492</td><td class="n w">8.3</td><td class="n w">$775,984</td><td class="n w">$32,722</td><td class="n w">$85,700</td></tr>
+          <tr><td>September</td><td class="n w">12%</td><td class="n w">$124,656</td><td class="n w">5.9</td><td class="n w">$735,470</td><td class="n w">$52,356</td><td class="n w">$289,203</td></tr>
+          <tr><td>October</td><td class="n w">17%</td><td class="n w">$176,596</td><td class="n w">4.8</td><td class="n w">$847,661</td><td class="n w">$61,455</td><td class="n w">$418,802</td></tr>
+          <tr><td>November</td><td class="n w">22%</td><td class="n w">$228,536</td><td class="n w">4.5</td><td class="n w">$1,028,412</td><td class="n w">$137,122</td><td class="n w">$333,330</td></tr>
+          <tr><td>December</td><td class="n w">31%</td><td class="n w">$322,028</td><td class="n w">3.1</td><td class="n w">$996,084</td><td class="n w">$102,083</td><td class="n w">$73,122</td></tr>
+          <tr><td>January</td><td class="n w">9%</td><td class="n w">$93,492</td><td class="n w">6.9</td><td class="n w">$645,095</td><td class="n w">$56,095</td><td class="n w">$104,492</td></tr>
+        </tbody>
+        <tfoot><tr><td>Season</td><td class="n w">100%</td><td class="n w">$1,038,800</td><td class="n w"></td><td class="n w"></td><td class="n w">$441,833</td><td class="n w">$1,304,649</td></tr></tfoot>
+      </table>
+    </div>
+    <div class="formula" role="note" aria-label="Formulas used">
+      Opening stock = stock-to-sales ratio × month's sales<br>
+      Purchases = sales + ending stock + markdowns − opening stock <span>(ending stock = next month's opening stock)</span><br>
+      Turnover = season sales ÷ average stock
+    </div>
+
+    <div class="block">
+      <h3>Buying ahead of sales</h3>
+      <p class="sub">Planned sales and purchases by month, in thousands of dollars. Purchases peak in October, two months before the December sales peak.</p>
+      <div class="lab" style="grid-template-columns:1fr">
+        <div class="plot">
+          <svg id="pl" class="chart" viewBox="0 0 700 290" role="img" aria-label="Grouped bar chart of planned sales and purchases by month, in thousands of dollars. Sales: August 93, September 125, October 177, November 229, December 322, January 93. Purchases: August 86, September 289, October 419, November 333, December 73, January 104."></svg>
+          <div class="legend"><span><i style="background:var(--bar-soft)"></i>Sales</span><span><i style="background:var(--bar)"></i>Purchases</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="take">
+      <h3>What the plan says</h3>
+      <p>The plan buys early and stops buying at the peak. Stock is already in the building when December sales arrive, so December needs only $73K of new purchases.</p>
+      <ul class="why">
+        <li><b>Stock turns fastest at the peak:</b> the stock-to-sales ratio falls from 8.3 in August to 3.1 in December, then climbs back to 6.9 in January as sales drop.</li>
+        <li><b>Markdowns cluster late:</b> November and December carry 54% of markdown dollars, so a late-season clearance is built into the plan.</li>
+        <li><b>Limit:</b> the last-year and actual rows are still blank, so this shows the math of a plan, not a forecast. A real plan would be checked against last year's results.</li>
+      </ul>
+    </div>
+    <div class="built"><span class="code">Built in Excel</span><span class="chip">Retail math</span><span class="chip">Open-to-buy at retail</span><span class="chip">Stock turnover</span></div>
+  </div>
+</section>
+
+<style>
+.case .tiles .tile b{font-size:clamp(1.9rem,4vw,2.7rem)}
+.case .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border:1px solid var(--line);background:var(--card);margin:16px 0 0}
+.case .two div{padding:18px 20px}
+.case .two div+div{border-left:1px solid var(--line)}
+.case .two b{display:block;font:700 2.2rem/1 var(--disp);font-stretch:75%;font-variant-numeric:tabular-nums}
+.case .two .win b{color:var(--accent)}
+.case .two span{display:block;margin-top:8px;font-size:13.5px;color:var(--muted)}
+.case .two em{display:block;font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-style:normal;margin-bottom:8px}
+.case .block{margin-top:44px}
+.case td.w,.case th.w{text-align:right}
+.case td.win{font-weight:600}
+.case .why{margin:14px 0 0;padding-left:20px;max-width:48em}
+.case .why li{margin:7px 0}
+@media (max-width:640px){.case .two{grid-template-columns:1fr}.case .two div+div{border-left:0;border-top:1px solid var(--line)}}
+</style>
+<section class="proj case" id="flint-hills">
+  <div class="wrap">
+    <div class="sec-head"><h2>Flint Hills case</h2><span class="code">School project · New product and channel decision</span></div>
+    <div class="meta"><span class="chip">Assortment planning</span><span class="chip">Wholesale vs direct-to-consumer</span><span class="chip">Cannibalization</span><span class="chip">Customer lifetime value</span><span class="chip">Case data</span></div>
+    <p class="summary">Flint Hills sells leather and wool/hemp bomber jackets, mostly online. Should it add a waxed canvas bomber, and should that jacket go through wholesale or straight to consumers? I tested each channel on cannibalization risk, projected return, customer value and marketing efficiency.</p>
+
+    <div class="tiles" role="group" aria-label="Case results">
+      <div class="tile"><b>40.2%</b><span>Cannibalization a DTC jacket can cause before it loses money. Wholesale: 20.5%</span></div>
+      <div class="tile"><b>20.5%</b><span>Base-case return on investment for DTC. Wholesale: 14.4%</span></div>
+      <div class="tile"><b>$57</b><span>Net lifetime value of a customer won with an inventory promotion. Workshop: $47</span></div>
+      <div class="tile"><b>20.1%</b><span>Marketing ROI of the general men's ad. Fashion ad: 15.8%</span></div>
+    </div>
+
+    <h3>Channel comparison</h3>
+    <p class="sub">Base case for the waxed canvas bomber. Cannibalization is break-even: the share of existing jacket sales the new one can take before total profit falls. It equals the new jacket's gross margin divided by the $206.70 weighted average gross profit of the current line.</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Measure</th><th class="w">Wholesale</th><th class="w">Direct to consumer</th></tr></thead>
+        <tbody>
+          <tr><td>Price Flint Hills receives per jacket</td><td class="n w">$125</td><td class="n w">$199</td></tr>
+          <tr><td>Cost per jacket</td><td class="n w">$82.55</td><td class="n w">$115.95</td></tr>
+          <tr><td>Gross margin per jacket</td><td class="n w">$42.45</td><td class="n w win">$83.05</td></tr>
+          <tr><td>Gross margin %</td><td class="n w">34.0%</td><td class="n w win">41.7%</td></tr>
+          <tr><td>Break-even cannibalization</td><td class="n w">20.5%</td><td class="n w win">40.2%</td></tr>
+          <tr><td>Year 2 units</td><td class="n w win">25,000</td><td class="n w">12,500</td></tr>
+          <tr><td>Year 2 sales</td><td class="n w win">$3.13M</td><td class="n w">$2.49M</td></tr>
+          <tr><td>Marketing support per year</td><td class="n w">$500K</td><td class="n w win">$375K</td></tr>
+          <tr><td>Base-case return on investment</td><td class="n w">14.4%</td><td class="n w win">20.5%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Wholesale moves twice the units, but DTC keeps $83 of margin on each jacket against $42, so it can afford to take about twice as much business from the current line.</p>
+
+    <div class="block">
+      <h3>Operating profit by year</h3>
+      <p class="sub">Five-year base-case projection, in thousands of dollars. DTC leads every year, and by the widest margin in year one.</p>
+      <div class="lab" style="grid-template-columns:1fr">
+        <div class="plot">
+          <svg id="op" class="chart" viewBox="0 0 700 290" role="img" aria-label="Grouped bar chart of projected operating profit by year, in thousands of dollars. Wholesale: 34, 569, 649, 735, 828. DTC: 144, 662, 740, 824, 914."></svg>
+          <div class="legend"><span><i style="background:var(--bar-soft)"></i>Wholesale</span><span><i style="background:var(--bar)"></i>Direct to consumer</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h3>Test the ads</h3>
+      <p class="sub">A social media test compared a fashion-oriented ad with a general men's ad, each against a control group that saw no ad.</p>
+      <div class="two">
+        <div><em>Fashion ad</em><b>15.8%</b><span>Marketing ROI. Conversion rose from 2.5% to 3.6%, for a net return of $1,125 on $7,131 of media.</span></div>
+        <div class="win"><em>General men's ad</em><b>20.1%</b><span>Marketing ROI. Conversion rose from 4.1% to 5.4%, for a net return of $1,647 on $8,196 of media.</span></div>
+      </div>
+    </div>
+
+    <div class="take">
+      <h3>What the numbers point to</h3>
+      <p>Launch the jacket direct to consumers first. A DTC jacket can take twice as much business from the current line before it loses money, returns more in the base case, and turns a profit in year one on less marketing spend. Wholesale reaches more units and more revenue, so I would watch DTC sell-through before deciding on a wholesale partner.</p>
+      <ul class="why">
+        <li><b>Risk:</b> every figure is the base case. The model also has pessimistic and optimistic scenarios, and the answer should be checked against them.</li>
+        <li><b>Acquisition:</b> DTC depends on paid media. A customer won through an inventory promotion costs about $105 to acquire and is worth about $162 over their lifetime.</li>
+        <li><b>Context:</b> in FY20 Flint Hills earned $39.9M, 84% of it online, at a 26.2% gross margin and a $1.28M net profit.</li>
+      </ul>
+    </div>
+    <div class="built"><span class="code">Built in Excel</span><span class="chip">Break-even cannibalization</span><span class="chip">Customer lifetime value</span><span class="chip">Scenario projections</span><span class="chip">Pro forma statements</span></div>
+  </div>
+</section>
+
+<style>
+.hub .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hub .flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1.5px solid var(--ink);background:var(--card);margin:0 0 44px;counter-reset:step}
+.hub .flow li{list-style:none;padding:20px 22px 22px;position:relative;counter-increment:step}
+.hub .flow li+li{border-left:1px solid var(--line)}
+.hub .flow li::before{content:"Step " counter(step);display:block;font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.hub .flow li+li::after{content:"→";position:absolute;left:-13px;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font:600 14px/1 var(--mono)}
+.hub .flow b{display:block;font:700 1.5rem/1.05 var(--disp);font-stretch:75%;margin-bottom:6px}
+.hub .flow span{font-size:14.5px;color:var(--muted)}
+.hub .own{margin:0;padding:0;list-style:none;border-top:1.5px solid var(--ink);max-width:52em}
+.hub .own li{padding:14px 0;border-bottom:1px solid var(--line)}
+.hub .block{margin-top:44px}
+@media (max-width:760px){.hub .tiles{grid-template-columns:1fr}.hub .tiles .tile+.tile{border-left:0;border-top:1px solid var(--line)}.hub .flow{grid-template-columns:1fr}.hub .flow li+li{border-left:0;border-top:1px solid var(--line)}.hub .flow li+li::after{left:50%;top:-13px;margin-left:-13px;margin-top:0;transform:rotate(90deg)}}
+</style>
+<section class="proj hub" id="ai-hub">
+  <div class="wrap">
+    <div class="sec-head"><h2>AI Hub rollout</h2><span class="code">University of Arizona · Project Manager · Jan to May 2025</span></div>
+    <div class="meta"><span class="chip">Project management</span><span class="chip">Agile workflow</span><span class="chip">User onboarding</span><span class="chip">IRB requirements</span></div>
+    <p class="summary">The goal was to give faculty across the University of Arizona access to AI platforms and large language models. I was the project manager on the team that took the platform from setup to live use, and I owned the user guide, the pilot group and day-to-day troubleshooting.</p>
+    <div class="tiles" role="group" aria-label="Project results">
+      <div class="tile"><b>100+</b><span>Faculty members with the platform live</span></div>
+      <div class="tile"><b>25</b><span>Faculty in the pilot group, chosen for a range of AI experience</span></div>
+      <div class="tile"><b>5 mo</b><span>From project start to a live platform</span></div>
+    </div>
+
+    <h3>How the rollout ran</h3>
+    <p class="sub">I started small with people who knew very different amounts about AI, learned where they got stuck, then opened the platform to the full group.</p>
+    <ol class="flow" style="padding:0">
+      <li><b>Pilot with 25 faculty</b><span>Interviews to build a group with beginner to advanced AI knowledge.</span></li>
+      <li><b>Roll out to 100+</b><span>Platform opened to the wider faculty group once the pilot showed what people needed.</span></li>
+      <li><b>Support and guide</b><span>A user guide for every feature, and troubleshooting when users hit problems.</span></li>
+    </ol>
+
+    <h3>What I owned</h3>
+    <ul class="own" style="margin-top:14px">
+      <li><b>The user guide.</b> I wrote it and documented features such as deep research so faculty could use them without help.</li>
+      <li><b>Platform checks and troubleshooting.</b> I made sure the site ran as the manual described and worked with users when something broke.</li>
+      <li><b>The pilot group.</b> I interviewed faculty to place 25 people across different levels of AI knowledge.</li>
+      <li><b>Project coordination.</b> I led a cross-functional team on an Agile workflow to meet IRB deadlines.</li>
+      <li><b>Platform decisions.</b> I worked with the team on UX design, large language model selection and token budgets.</li>
+    </ul>
+
+    <div class="take">
+      <h3>What I would do differently</h3>
+      <p>I would set up one Teams chat for the whole team on day one. We aligned mostly in meetings, and a shared chat would have kept everyone on the same page between them.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.files{padding:76px 0;border-top:1px solid var(--line)}
+.files .intro{max-width:44em;margin:-10px 0 30px;font-size:1.08rem}
+.links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1.5px solid var(--ink);background:var(--card)}
+.links a{display:flex;flex-direction:column;gap:10px;padding:22px 22px 20px;text-decoration:none;min-height:210px}
+.links a+a{border-left:1px solid var(--line)}
+.links a:hover{background:var(--paper)}
+.links a:hover .go{color:var(--accent)}
+.links .kind{font:500 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.links h3{font-size:1.45rem;font-weight:700}
+.links p{margin:0;font-size:14.5px;color:var(--muted);flex:1}
+.links .go{font:500 13px var(--mono);letter-spacing:.04em}
+@media (max-width:1000px){.files{padding:56px 0}.links{grid-template-columns:1fr}.links a{min-height:0}.links a+a{border-left:0;border-top:1px solid var(--line)}}
+</style>
+<section class="files" id="files">
+  <div class="wrap">
+    <div class="sec-head"><h2>Files</h2><span class="code">Open the work behind the projects</span></div>
+    <p class="intro">Every number above comes from these files. Open the workbook to see the formulas, or read the one-page summaries for the short version.</p>
+    <div class="links">
+      <a href="https://docs.google.com/spreadsheets/d/12keI5EaZlj8HTBgX3eYvI1poY9igaBqz9dY7IPfRUVU/edit?usp=sharing" target="_blank" rel="noopener">
+        <span class="kind">Google Sheet</span>
+        <h3>OTB and forecasting workbook</h3>
+        <p>The full build: baseline, open-to-buy plan, summary, forecast lab and seasonality lab, with every formula visible.</p>
+        <span class="go">Open workbook ↗</span>
+      </a>
+      <a href="https://claude.ai/artifact/FvVE1NPbnX5gyjLYvzCN6C" target="_blank" rel="noopener">
+        <span class="kind">One-page summary</span>
+        <h3>Open-to-buy plan</h3>
+        <p>The question, method, results and the four SKU recommendations on one page.</p>
+        <span class="go">Read summary ↗</span>
+      </a>
+      <a href="https://claude.ai/artifact/FHmzPhY4ZjddXvR78NY1tQ" target="_blank" rel="noopener">
+        <span class="kind">One-page summary</span>
+        <h3>Forecasting and seasonality</h3>
+        <p>The moving-average test, the error measures and the seasonality index comparison.</p>
+        <span class="go">Read summary ↗</span>
+      </a>
+      <a href="https://claude.ai/artifact/MaA2Jk8xQaUW8gvzyFohJM" target="_blank" rel="noopener">
+        <span class="kind">One-page summary</span>
+        <h3>Assortment planning</h3>
+        <p>The ABC ranking, margin, sell-through, markdown test and the decision for each of the ten SKUs.</p>
+        <span class="go">Read summary ↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+.cred{padding:76px 0;border-top:1px solid var(--line)}
+.cred .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:44px;align-items:center}
+.cred img{width:100%;height:auto;display:block;border:1.5px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
+.cred p{margin:0 0 14px;max-width:34em}
+.cred .muted{color:var(--muted)}
+@media (max-width:820px){.cred{padding:56px 0}.cred .grid{grid-template-columns:1fr;gap:34px}.cred img{box-shadow:4px 4px 0 var(--ink)}}
+</style>
+<section class="cred" id="credential">
+  <div class="wrap">
+    <div class="sec-head"><h2>Credential</h2><span class="code">Certificate of completion</span></div>
+    <div class="grid">
+      <img src="cert.png" width="1210" height="935" alt="Certificate of completion from Anthropic awarded to Sejal Khangura for AI Fluency: Framework and Foundations">
+      <div>
+        <p>I completed <b>AI Fluency: Framework &amp; Foundations</b> from Anthropic, a course on working with AI effectively, ethically and safely.</p>
+        <p class="muted">I use AI tools to learn spreadsheet methods step by step, and I check every number myself before I rely on it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.exp{padding:76px 0 88px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:28px;padding:24px 0;border-top:1.5px solid var(--ink)}
+.row+.row{border-top:1px solid var(--line)}
+.row .when{font:500 13px/1.5 var(--mono);color:var(--muted)}
+.row h3{font-size:1.6rem;font-weight:700;margin-bottom:4px}
+.row .org{margin:0 0 12px;color:var(--muted)}
+.row ul{margin:0;padding-left:20px;max-width:46em}
+.row li{margin:4px 0}
+@media (max-width:640px){.exp{padding:56px 0 64px}.row{grid-template-columns:1fr;gap:6px}}
+</style>
+<section class="exp" id="experience">
+  <div class="wrap">
+    <div class="sec-head"><h2>Experience</h2><span class="code">Where the floor-level view comes from</span></div>
+    <div class="row">
+      <div class="when">Jul 2025 to now<br>Seattle, WA</div>
+      <div>
+        <h3>Management Candidate</h3>
+        <p class="org">UNIQLO</p>
+        <ul>
+          <li>Ran weekly, monthly and seasonal planning cycles with store leadership, aligning teams on priorities, resources and targets across $400K+ in weekly revenue.</li>
+          <li>Worked on merchandising execution and floor set strategy that supported product launch performance.</li>
+          <li>Replenish stock by sell-through, size and style, and own store profit and loss: sales, labor and expenses.</li>
+          <li>Onboarded, trained and developed 50+ associates and coached several into expanded leadership roles.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="row">
+      <div class="when">Nov 2024 to Jun 2025<br>Tucson, AZ</div>
+      <div>
+        <h3>Retail Intern</h3>
+        <p class="org">Ben's Bells</p>
+        <ul>
+          <li>Managed event inventory for the Tucson Street Fair and the Oro Valley Tree Lighting so stock matched each audience.</li>
+          <li>Analyzed event revenue and tracked inventory in Lightspeed POS.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="row">
+      <div class="when">Jan to May 2025<br>Tucson, AZ</div>
+      <div>
+        <h3>Project Manager, AI Hub</h3>
+        <p class="org">University of Arizona</p>
+        <ul>
+          <li>Led a cross-functional rollout of an AI platform for faculty, managing timelines and Agile workflows.</li>
+          <li>Onboarded 100+ faculty, evaluated large language models and managed AI token budgets. <a href="#ai-hub">See the project</a>.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="row">
+      <div class="when">Nov 2024 to May 2025<br>Tucson, AZ</div>
+      <div>
+        <h3>Marketing Intern</h3>
+        <p class="org">Good JuJu Marketing Agency</p>
+        <ul>
+          <li>Created 20+ custom graphics a week for clients in different industries, each matched to the client's brand.</li>
+          <li>Filmed and edited content for major campaigns and helped bring in and onboard new clients.</li>
+          <li>Managed several client accounts and workflows in Asana and Social Pilot, and optimized client websites.</li>
+          <li>Helped build a Meta business site for the agency's client Nurture Smart, which was later connected to Shopify.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="row">
+      <div class="when">Dec 2023 to May 2024<br>Tucson, AZ</div>
+      <div>
+        <h3>Sales Employee</h3>
+        <p class="org">TJX Companies</p>
+        <ul>
+          <li>Managed inventory, tagged and sorted stock, and learned how inventory control feeds market analysis.</li>
+          <li>Built a customer-behavior view that started my path toward buying.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="row">
+      <div class="when">May to Aug 2023<br>Tucson, AZ</div>
+      <div>
+        <h3>Management Development Intern</h3>
+        <p class="org">Marriott Fairfield Inn &amp; Suites</p>
+        <ul>
+          <li>Analyzed revenue streams and used dynamic pricing and targeted promotions to protect profit in off-peak months.</li>
+          <li>Set financial targets and led progress meetings for a team of 40.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="row">
+      <div class="when">Education<br>May 2025 · Tucson, AZ</div>
+      <div>
+        <h3>B.S. Retailing &amp; Consumer Science</h3>
+        <p class="org">University of Arizona, Norton School of Human Ecology · GPA 3.9</p>
+        <ul>
+          <li>Minors: Business Administration; Entrepreneurship-themed Cyber Operations.</li>
+          <li>Honors: Wildcat Distinction Tuition Scholarship, Dean's List with Distinction, Nebula Award.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+.contact{padding:76px 0;border-top:1px solid var(--line)}
+.contact .rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1.5px solid var(--ink)}
+.contact .row{padding:20px 24px 18px 0;border-bottom:1px solid var(--line)}
+.contact .row dt{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.contact .row dd{margin:5px 0 0;font-weight:600;font-size:17px;overflow-wrap:anywhere}
+.contact .row a{color:var(--ink);text-decoration-color:var(--accent);text-underline-offset:3px}
+.contact .row a:hover{color:var(--accent)}
+.contact p.intro{margin:0 0 26px;max-width:34em}
+@media (max-width:640px){.contact{padding:56px 0}.contact .rows{grid-template-columns:1fr}}
+</style>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="sec-head"><h2>Contact</h2><span class="code">Open to merchandising, planning and buying roles in New York</span></div>
+    <p class="intro">The fastest way to reach me is email. My resume has the full work history.</p>
+    <dl class="rows" style="margin:0">
+      <div class="row"><dt>Email</dt><dd><a href="mailto:khangurasejal@gmail.com">khangurasejal@gmail.com</a></dd></div>
+      <div class="row"><dt>Phone</dt><dd><a href="tel:+15203428444">520-342-8444</a></dd></div>
+      <div class="row"><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/sejal-khangura" target="_blank" rel="noopener">linkedin.com/in/sejal-khangura</a></dd></div>
+      <div class="row"><dt>Resume</dt><dd><a href="Sejal_Khangura_Resume.pdf" target="_blank" rel="noopener">View PDF</a></dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+
+<style>
+footer{border-top:1.5px solid var(--ink);padding:26px 0 40px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font:500 12px/1.5 var(--mono);color:var(--muted);letter-spacing:.03em}
+</style>
+<footer>
+  <div class="wrap"><span>Sejal Khangura · Seattle, WA · Moving to New York</span><span>Figures in the open-to-buy, forecasting, six-month plan and Flint Hills sections are practice or case data.</span></div>
+</footer>
+
+<script>
+(function(){
+  /* Work dropdown */
+  var mb=document.getElementById('work-btn'),ml=document.getElementById('work-menu');
+  function setMenu(open){ml.hidden=!open;mb.setAttribute('aria-expanded',open?'true':'false')}
+  mb.addEventListener('click',function(e){e.stopPropagation();setMenu(ml.hidden)});
+  ml.addEventListener('click',function(e){if(e.target.closest('a'))setMenu(false)});
+  document.addEventListener('click',function(e){if(!ml.hidden&&!e.target.closest('.menu'))setMenu(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!ml.hidden){setMenu(false);mb.focus()}});
+
+  var NS='http://www.w3.org/2000/svg';
+  function el(n,a,t){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;return e}
+
+  /* KN-204 weekly units and moving-average test */
+  var units=[38,36,46,41,62],labels=['Oct 12','Oct 19','Oct 26','Nov 2','Nov 9'];
+  var svg=document.getElementById('kn');
+  var W=560,H=290,pl=34,pr=8,pt=22,pb=36,cw=W-pl-pr,ch=H-pt-pb,ymax=70;
+  function y(v){return pt+ch-(v/ymax)*ch}
+  function mean(a){return a.reduce(function(s,x){return s+x},0)/a.length}
+  function fmt(n){return (Math.round(n*100)/100).toString()}
+  function draw(w){
+    while(svg.firstChild)svg.removeChild(svg.firstChild);
+    [0,20,40,60].forEach(function(g){
+      svg.appendChild(el('line',{x1:pl,x2:W-pr,y1:y(g),y2:y(g),'class':'grid'}));
+      svg.appendChild(el('text',{x:pl-8,y:y(g)+4,'text-anchor':'end'},g));
+    });
+    var slot=cw/5,bw=Math.min(54,slot*.62),f=[],errs=[],pct=[];
+    for(var t=3;t<5;t++){f[t]=mean(units.slice(t-w,t));errs.push(Math.abs(units[t]-f[t]));pct.push(Math.abs(units[t]-f[t])/units[t])}
+    units.forEach(function(v,i){
+      var cx=pl+slot*(i+.5),x=cx-bw/2;
+      svg.appendChild(el('rect',{x:x,y:y(v),width:bw,height:y(0)-y(v),'class':'bar'+(i<3?' hist':''),rx:2}));
+      svg.appendChild(el('text',{x:cx,y:y(v)-7,'text-anchor':'middle','class':'v'},v));
+      svg.appendChild(el('text',{x:cx,y:H-14,'text-anchor':'middle'},labels[i]));
+      if(i>=3){
+        svg.appendChild(el('line',{x1:x-6,x2:x+bw+6,y1:y(f[i]),y2:y(f[i]),'class':'fc'}));
+        if(Math.abs(v-f[i])>1.5){svg.appendChild(el('line',{x1:cx,x2:cx,y1:y(f[i]),y2:y(v),'class':'gap'}))}
+      }
+    });
+    document.getElementById('f4').textContent=fmt(f[3]);
+    document.getElementById('f5').textContent=fmt(f[4]);
+    document.getElementById('mae').textContent=fmt(mean(errs));
+    document.getElementById('mape').textContent=(Math.round(mean(pct)*1000)/10)+'%';
+    document.getElementById('verdict').textContent=w===2
+      ?'The 2-week average reacts faster to recent sales, so it missed by less. It still could not see week 5 coming, because an average only looks backward.'
+      :'The 3-week average leans on older weeks, so it was slower to follow sales and missed by more. Both windows miss the jump to 62.';
+  }
+  var btns=document.querySelectorAll('.seg button');
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    btns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    draw(+b.getAttribute('data-w'));
+  })});
+  draw(2);
+
+  /* Seasonality index chart */
+  var months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var idx=[1.6,1.1,0.9,0.7,0.6,0.5,0.5,0.6,0.9,1.3,1.8,1.5];
+  var s2=document.getElementById('idx');
+  var W2=700,H2=280,l2=34,r2=8,t2=22,b2=34,cw2=W2-l2-r2,ch2=H2-t2-b2,m2=2;
+  function y2(v){return t2+ch2-(v/m2)*ch2}
+  [0,0.5,1,1.5,2].forEach(function(g){
+    s2.appendChild(el('line',{x1:l2,x2:W2-r2,y1:y2(g),y2:y2(g),'class':g===1?'ref':'grid'}));
+    s2.appendChild(el('text',{x:l2-8,y:y2(g)+4,'text-anchor':'end'},g.toFixed(1)));
+  });
+  var slot2=cw2/12,bw2=slot2*.62;
+  idx.forEach(function(v,i){
+    var cx=l2+slot2*(i+.5);
+    s2.appendChild(el('rect',{x:cx-bw2/2,y:y2(v),width:bw2,height:y2(0)-y2(v),'class':i===1?'bar hi':'bar',rx:2}));
+    s2.appendChild(el('text',{x:cx,y:y2(v)-7,'text-anchor':'middle','class':'v'},v.toFixed(1)));
+    s2.appendChild(el('text',{x:cx,y:H2-12,'text-anchor':'middle'},months[i]));
+  });
+
+  /* Flint Hills operating profit by year, in $K */
+  var s3=document.getElementById('op');
+  var yrs=['2022','2023','2024','2025','2026'];
+  var wh=[34,569,649,735,828],dtc=[144,662,740,824,914];
+  var W3=700,H3=290,l3=40,r3=8,t3=22,b3=34,cw3=W3-l3-r3,ch3=H3-t3-b3,m3=1000;
+  function y3(v){return t3+ch3-(v/m3)*ch3}
+  [0,250,500,750,1000].forEach(function(g){
+    s3.appendChild(el('line',{x1:l3,x2:W3-r3,y1:y3(g),y2:y3(g),'class':'grid'}));
+    s3.appendChild(el('text',{x:l3-8,y:y3(g)+4,'text-anchor':'end'},'$'+g+'K'));
+  });
+  var slot3=cw3/5,bw3=slot3*.32;
+  yrs.forEach(function(yr,i){
+    var cx=l3+slot3*(i+.5);
+    [[wh[i],-bw3-2,'bar hist'],[dtc[i],2,'bar']].forEach(function(p){
+      var x=cx+p[1];
+      s3.appendChild(el('rect',{x:x,y:y3(p[0]),width:bw3,height:y3(0)-y3(p[0]),'class':p[2],rx:2}));
+      s3.appendChild(el('text',{x:x+bw3/2,y:y3(p[0])-7,'text-anchor':'middle','class':'v'},p[0]));
+    });
+    s3.appendChild(el('text',{x:cx,y:H3-12,'text-anchor':'middle'},'Year '+(i+1)+' · '+yr));
+  });
+
+  /* Six-month plan: sales vs purchases, in $K */
+  var s4=document.getElementById('pl');
+  var mo=['Aug','Sep','Oct','Nov','Dec','Jan'];
+  var sal=[93,125,177,229,322,93],pur=[86,289,419,333,73,104];
+  var W4=700,H4=290,l4=40,r4=8,t4=22,b4=34,cw4=W4-l4-r4,ch4=H4-t4-b4,m4=450;
+  function y4(v){return t4+ch4-(v/m4)*ch4}
+  [0,150,300,450].forEach(function(g){
+    s4.appendChild(el('line',{x1:l4,x2:W4-r4,y1:y4(g),y2:y4(g),'class':'grid'}));
+    s4.appendChild(el('text',{x:l4-8,y:y4(g)+4,'text-anchor':'end'},'$'+g+'K'));
+  });
+  var slot4=cw4/6,bw4=slot4*.3;
+  mo.forEach(function(m,i){
+    var cx=l4+slot4*(i+.5);
+    [[sal[i],-bw4-2,'bar hist'],[pur[i],2,'bar']].forEach(function(p){
+      var x=cx+p[1];
+      s4.appendChild(el('rect',{x:x,y:y4(p[0]),width:bw4,height:y4(0)-y4(p[0]),'class':p[2],rx:2}));
+      s4.appendChild(el('text',{x:x+bw4/2,y:y4(p[0])-7,'text-anchor':'middle','class':'v'},p[0]));
+    });
+    s4.appendChild(el('text',{x:cx,y:H4-12,'text-anchor':'middle'},m));
+  });
+})();
+</script>
+</body>
+</html>
